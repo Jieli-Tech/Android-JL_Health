@@ -65,7 +65,7 @@
 | Category | Requirement | Description |
 |------|------------|-----------|
 | **Operating System** | Android 5.1+ | BLE support required |
-| **Hardware** | RCSP-capable SDK | AC701N, AC707N, AC697N, AC696N, AC695N, etc. |
+| **Hardware** | RCSP-capable SDK | JL681N, AC701N, JL707N,  AC695N, etc. |
 | **Development Platform** | Android Studio | Latest version recommended |
 | **Language Support** | Java/Kotlin | Full API support provided |
 
@@ -332,6 +332,7 @@ Please refer to [SDK Initialization Flow](https://doc.zh-jieli.com/Apps/Android/
 
 | Version | Date | Changelog |
 |---------|------|-----------|
+| 1.15.0 | 2026/11/20 | 1. New Features<br />1.1 Added dynamic photo album watch face functionality<br />1.2 Added video watch face functionality<br />1.3 Added support for GATT over BR/EDR connections<br />1.4 Added media streaming functionality<br />1.5 Added support for the JL681N smartwatch SDK<br />1.6 Added compatibility handling for Android 17 |
 | 1.14.0 | 2026/01/30 | 1. New Features<br />1.1 Added support for ``FIND MY`` device reconnection<br />1.2 Added AC707N image compression algorithm support<br />1.3 Added AC707N GIF format support<br />1.4 Added special upgrade path support for multiplexed space<br />2. Optimizations<br />2.1 Added Android 15 compatibility<br />3. Bug Fixes<br />3.1 Fixed intermittent large file transfer failures<br />3.2 Fixed known issues |
 | 1.13.1 | 2024/11/29 | 1. New Features<br/>1.1 Added AC707N image transcoding algorithm support<br/>1.2 Added image captcha mechanism<br />2. Bug Fixes<br />2.1 Fixed crash caused by wrist-up screen-on<br />2.2 Fixed crash caused by incorrect offset reply from device during large file transfer |
 | 1.13.0 | 2024/03/15 | 1. New Features<br />1.1 Added 4G module OTA functionality<br />1.2 Added watch face extended parameters<br />1.3 Improved AI watch face functionality |

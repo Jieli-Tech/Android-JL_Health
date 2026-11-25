@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white_FFFFFFFF"
+    android:fitsSystemWindows="true"
+    tools:context=".ui.ContentActivity">
+
+    <include
+        android:id="@+id/view_top_bar"
+        layout="@layout/view_top_bar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <com.google.android.material.tabs.TabLayout
+        android:id="@+id/tl_watch"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/white_FFFFFFFF"
+        app:layout_constraintTop_toBottomOf="@+id/view_top_bar"
+        app:tabGravity="center"
+        app:tabIndicator="@drawable/tab_indicator_device_music"
+        app:tabIndicatorFullWidth="false"
+        app:tabMinWidth="100dp"
+        app:tabSelectedTextColor="@color/text_important_color"
+        app:tabTextColor="@color/text_secondary_disable_color" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rv_watch"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="@color/main_bg_color"
+        android:clipToPadding="false"
+        android:overScrollMode="never"
+        android:paddingStart="6dp"
+        android:paddingTop="6dp"
+        android:paddingEnd="6dp"
+        android:paddingBottom="6dp"
+        android:scrollbars="none"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/tl_watch"
+        tools:itemCount="7"
+        tools:listitem="@layout/item_watch_grid" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

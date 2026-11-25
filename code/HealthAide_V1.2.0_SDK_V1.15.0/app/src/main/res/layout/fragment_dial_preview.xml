@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white"
+    android:fitsSystemWindows="true"
+    tools:context=".ui.device.market.customdial.DialPreviewFragment">
+
+
+    <include
+        android:id="@+id/view_top_bar"
+        layout="@layout/view_topbar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/cl_container"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:background="@color/gray_F6F7F8"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/view_top_bar">
+
+        <FrameLayout
+            android:id="@+id/fl_display"
+            android:layout_width="170dp"
+            android:layout_height="wrap_content"
+            android:minHeight="170dp"
+            android:layout_marginTop="50dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:background="@color/red_D25454">
+
+            <ImageView
+                android:id="@+id/iv_display"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="fitXY"
+                tools:ignore="ContentDescription" />
+
+            <VideoView
+                android:id="@+id/vv_display"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:visibility="gone" />
+
+        </FrameLayout>
+
+        <Button
+            android:id="@+id/btn_save_and_enable"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="40dp"
+            android:layout_marginEnd="40dp"
+            android:layout_marginBottom="70dp"
+            android:background="@drawable/bg_btn_c24_purple_shape"
+            android:textColor="@color/white"
+            android:textStyle="bold"
+            android:textSize="@dimen/text_15sp"
+            android:text="@string/save_and_use"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
+
+
+        <include
+            android:id="@+id/view_material"
+            layout="@layout/item_settings"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="30dp"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp"
+            app:layout_constraintTop_toBottomOf="@+id/fl_display"/>
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/cl_total_duration"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp"
+            android:padding="16dp"
+            android:background="@drawable/bg_c6_white_shape"
+            app:layout_constraintTop_toBottomOf="@+id/view_material">
+
+            <TextView
+                android:id="@+id/tv_total_duration"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="@string/total_carousel_duration"
+                android:textSize="@dimen/text_15sp"
+                android:textColor="@color/black_242424"
+                android:textStyle="bold"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintStart_toStartOf="parent"/>
+
+            <TextView
+                android:id="@+id/tv_duration"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/main_color"
+                android:textSize="@dimen/text_14sp"
+                android:textStyle="bold"
+                app:layout_constraintTop_toTopOf="@+id/tv_total_duration"
+                app:layout_constraintBottom_toBottomOf="@+id/tv_total_duration"
+                app:layout_constraintEnd_toEndOf="parent"
+                tools:text="10s"/>
+
+            <SeekBar
+                android:id="@+id/sb_duration"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:maxHeight="8dp"
+                android:minHeight="8dp"
+                android:padding="0dp"
+                android:background="@color/text_transparent"
+                android:layout_marginTop="12dp"
+                android:progressDrawable="@drawable/bg_progress_c4_gray_purple_layer"
+                android:thumb="@drawable/thumb_oval_white_selector"
+                android:thumbOffset="0dp"
+                android:elevation="0dp"
+                android:outlineProvider="none"
+                android:stateListAnimator="@null"
+                app:layout_constraintTop_toBottomOf="@+id/tv_total_duration"
+                app:layout_constraintStart_toStartOf="@+id/tv_total_duration"
+                app:layout_constraintEnd_toEndOf="@+id/tv_duration"
+                tools:max="9"
+                tools:progress="4"/>
+
+            <TextView
+                android:id="@+id/tv_min"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:textSize="@dimen/text_12sp"
+                android:textColor="@color/gray_8E8E8E"
+                android:textStyle="bold"
+                app:layout_constraintTop_toBottomOf="@+id/sb_duration"
+                app:layout_constraintStart_toStartOf="@+id/sb_duration"
+                tools:text="1s"/>
+
+            <TextView
+                android:id="@+id/tv_max"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:textSize="@dimen/text_12sp"
+                android:textColor="@color/gray_8E8E8E"
+                android:textStyle="bold"
+                app:layout_constraintTop_toBottomOf="@+id/sb_duration"
+                app:layout_constraintEnd_toEndOf="@+id/tv_duration"
+                tools:text="10s"/>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <androidx.constraintlayout.widget.Group
+            android:id="@+id/group_dynamic_dial_param"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:visibility="gone"
+            app:constraint_referenced_ids="view_material, cl_total_duration"
+            tools:visibility="visible"/>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

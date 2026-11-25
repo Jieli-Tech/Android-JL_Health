@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/cl_root"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <com.jieli.healthaide.ui.widget.time_line.ScrollControlRecyclerView
+        android:id="@+id/rv_video_thumb"
+        android:layout_width="match_parent"
+        android:layout_height="46dp"
+        android:layout_marginStart="36dp"
+        android:layout_marginEnd="36dp"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:itemCount="20"
+        tools:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
+        tools:listitem="@layout/item_thumb"
+        tools:spanCount="10" />
+
+    <com.jieli.healthaide.ui.widget.time_line.TrimMaskView
+        android:id="@+id/view_mask"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:clickable="false"
+        android:focusable="false"
+        app:layout_constraintTop_toTopOf="@+id/rv_video_thumb"
+        app:layout_constraintStart_toStartOf="@+id/rv_video_thumb"
+        app:layout_constraintEnd_toEndOf="@+id/rv_video_thumb"
+        app:layout_constraintBottom_toBottomOf="@+id/rv_video_thumb"/>
+
+    <View
+        android:id="@+id/view_trim_box"
+        android:layout_width="1dp"
+        android:layout_height="48dp"
+        android:background="@drawable/bg_l1_purple_shape"
+        app:layout_constraintStart_toStartOf="@+id/rv_video_thumb"
+        app:layout_constraintTop_toTopOf="@+id/rv_video_thumb"
+        app:layout_constraintBottom_toBottomOf="@+id/rv_video_thumb" />
+
+    <View
+        android:id="@+id/view_seek"
+        android:layout_width="2dp"
+        android:layout_height="48dp"
+        android:layout_marginStart="3dp"
+        android:visibility="gone"
+        android:background="@drawable/bg_c1_white_seek_shape"
+        app:layout_constraintTop_toTopOf="@+id/iv_left_handle"
+        app:layout_constraintStart_toEndOf="@+id/iv_left_handle"/>
+
+    <TextView
+        android:id="@+id/tv_trim_duration"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:layout_marginStart="4dp"
+        android:paddingTop="1dp"
+        android:paddingStart="4dp"
+        android:paddingEnd="4dp"
+        android:paddingBottom="1dp"
+        android:textColor="@color/white"
+        android:textSize="@dimen/text_9sp"
+        android:background="@drawable/bg_c2_black_shape"
+        android:visibility="gone"
+        app:layout_constraintTop_toTopOf="@+id/rv_video_thumb"
+        app:layout_constraintStart_toEndOf="@+id/iv_left_handle"
+        tools:text="1.0s"/>
+
+    <androidx.appcompat.widget.AppCompatImageView
+        android:id="@+id/iv_left_handle"
+        android:layout_width="20dp"
+        android:layout_height="48dp"
+        android:background="@drawable/bg_c4400_purple_shape"
+        android:scaleType="center"
+        android:src="@drawable/bg_c45_white_shape"
+        app:layout_constraintTop_toTopOf="@+id/rv_video_thumb"
+        app:layout_constraintBottom_toBottomOf="@+id/rv_video_thumb"
+        app:layout_constraintEnd_toStartOf="@+id/view_trim_box" />
+
+    <androidx.appcompat.widget.AppCompatImageView
+        android:id="@+id/iv_right_handle"
+        android:layout_width="20dp"
+        android:layout_height="48dp"
+        android:background="@drawable/bg_c0044_purple_shape"
+        android:scaleType="center"
+        android:src="@drawable/bg_c45_white_shape"
+        app:layout_constraintTop_toTopOf="@+id/rv_video_thumb"
+        app:layout_constraintBottom_toBottomOf="@+id/rv_video_thumb"
+        app:layout_constraintStart_toEndOf="@+id/view_trim_box" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

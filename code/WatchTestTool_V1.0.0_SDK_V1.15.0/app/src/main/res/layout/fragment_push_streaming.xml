@@ -1,0 +1,331 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    tools:context=".ui.function.streaming.PushStreamingFragment">
+
+    <include
+        android:id="@+id/view_top_bar"
+        layout="@layout/view_top_bar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/cl_controller"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:background="@color/main_bg_color"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/view_top_bar">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/cl_file_selector"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginStart="12dp"
+            android:layout_marginTop="20dp"
+            android:layout_marginEnd="12dp"
+            android:background="@drawable/bg_c8_white_shape"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            app:layout_constraintBottom_toTopOf="@+id/cl_transfer_param"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_weight="3">
+
+            <com.google.android.material.tabs.TabLayout
+                android:id="@+id/tab_source"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                app:layout_constraintEnd_toStartOf="@+id/btn_add_file"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:tabGravity="center"
+                app:tabIndicator="@drawable/tab_indicator_device_music"
+                app:tabIndicatorFullWidth="false"
+                app:tabMinWidth="72dp"
+                app:tabSelectedTextColor="@color/text_important_color"
+                app:tabTextColor="@color/text_secondary_disable_color" />
+
+            <ImageButton
+                android:id="@+id/btn_add_file"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@color/text_transparent"
+                android:padding="4dp"
+                android:src="@drawable/ic_add_blue"
+                app:layout_constraintBottom_toBottomOf="@+id/tab_source"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="@+id/tab_source"
+                tools:ignore="ContentDescription" />
+
+            <View
+                android:id="@+id/view_line"
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginTop="8dp"
+                android:background="@color/line_color"
+                app:layout_constraintTop_toBottomOf="@+id/tab_source" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rv_file"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="12dp"
+                android:overScrollMode="never"
+                android:scrollbars="none"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/view_line"
+                app:layout_constraintVertical_weight="1"
+                tools:itemCount="3"
+                tools:listitem="@layout/item_choose_file" />
+
+            <FrameLayout
+                android:id="@+id/fl_camera"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="12dp"
+                android:visibility="gone"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/view_line">
+
+                <androidx.camera.view.PreviewView
+                    android:id="@+id/preview_camera"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    app:scaleType="fillCenter" />
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/btn_switch_camera"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="top|end"
+                    android:layout_margin="8dp"
+                    android:background="@drawable/bg_c8_blue_shape"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:paddingStart="10dp"
+                    android:paddingTop="4dp"
+                    android:paddingEnd="10dp"
+                    android:paddingBottom="4dp"
+                    android:text="@string/camera_lens_back"
+                    android:textColor="@color/white_FFFFFFFF"
+                    android:textSize="@dimen/text_12sp" />
+
+            </FrameLayout>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/cl_transfer_param"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginStart="12dp"
+            android:layout_marginTop="16dp"
+            android:layout_marginEnd="12dp"
+            android:layout_marginBottom="12dp"
+            android:background="@drawable/bg_c8_white_shape"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            app:layout_constraintBottom_toTopOf="@+id/btn_transfer"
+            app:layout_constraintTop_toBottomOf="@+id/cl_file_selector"
+            app:layout_constraintVertical_weight="2">
+
+            <!-- 键盘弹出后参数区会被压缩，包一层滚动容器，保证质量输入框始终可以滚到可视区域 -->
+            <androidx.core.widget.NestedScrollView
+                android:id="@+id/sv_transfer_param"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:fillViewport="true"
+                android:scrollbars="none"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <TextView
+                        android:id="@+id/tv_transfer_param"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:text="@string/transfer_param"
+                        android:textColor="@color/black"
+                        android:textSize="@dimen/text_15sp"
+                        android:textStyle="bold"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <View
+                        android:id="@+id/view_param_line"
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginTop="12dp"
+                        android:background="@color/line_color"
+                        app:layout_constraintTop_toBottomOf="@+id/tv_transfer_param" />
+
+                    <TextView
+                        android:id="@+id/tv_codec"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:textColor="@color/black"
+                        android:textSize="@dimen/text_14sp"
+                        android:textStyle="bold"
+                        android:text="@string/codec"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/view_param_line" />
+
+                    <Spinner
+                        android:id="@+id/sp_codec"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="4dp"
+                        android:spinnerMode="dropdown"
+                        app:layout_constraintBottom_toBottomOf="@id/tv_codec"
+                        app:layout_constraintStart_toEndOf="@+id/tv_codec"
+                        app:layout_constraintTop_toTopOf="@+id/tv_codec" />
+
+                    <TextView
+                        android:id="@+id/tv_display_effect"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:textColor="@color/black"
+                        android:textSize="@dimen/text_14sp"
+                        android:textStyle="bold"
+                        android:text="@string/display_effect"
+                        app:layout_constraintStart_toStartOf="@+id/tv_codec"
+                        app:layout_constraintTop_toBottomOf="@+id/tv_codec"/>
+
+                    <Spinner
+                        android:id="@+id/sp_display_effect"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="4dp"
+                        android:spinnerMode="dropdown"
+                        app:layout_constraintBottom_toBottomOf="@id/tv_display_effect"
+                        app:layout_constraintStart_toEndOf="@+id/tv_display_effect"
+                        app:layout_constraintTop_toTopOf="@+id/tv_display_effect" />
+
+
+                    <TextView
+                        android:id="@+id/tv_yuv_format"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:text="@string/yuv_format"
+                        android:textColor="@color/black"
+                        android:textSize="@dimen/text_14sp"
+                        android:textStyle="bold"
+                        app:layout_constraintStart_toStartOf="@+id/tv_codec"
+                        app:layout_constraintTop_toBottomOf="@+id/tv_display_effect" />
+
+                    <Spinner
+                        android:id="@+id/sp_yuv_format"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="4dp"
+                        android:spinnerMode="dropdown"
+                        app:layout_constraintBottom_toBottomOf="@id/tv_yuv_format"
+                        app:layout_constraintStart_toEndOf="@+id/tv_yuv_format"
+                        app:layout_constraintTop_toTopOf="@+id/tv_yuv_format" />
+
+                    <TextView
+                        android:id="@+id/tv_quality"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:text="@string/image_quality"
+                        android:textColor="@color/black"
+                        android:textSize="@dimen/text_14sp"
+                        android:textStyle="bold"
+                        app:layout_constraintStart_toStartOf="@+id/tv_yuv_format"
+                        app:layout_constraintTop_toBottomOf="@+id/tv_yuv_format" />
+
+                    <EditText
+                        android:id="@+id/et_quality"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="4dp"
+                        android:background="@drawable/bg_c8_gray_shape"
+                        android:gravity="center_vertical"
+                        android:hint="@string/hint_input_quality"
+                        android:imeOptions="actionDone"
+                        android:inputType="number"
+                        android:maxLength="2"
+                        android:maxLines="1"
+                        android:minHeight="40dp"
+                        android:minWidth="60dp"
+                        android:paddingStart="10dp"
+                        android:paddingTop="6dp"
+                        android:paddingEnd="10dp"
+                        android:paddingBottom="6dp"
+                        android:textColor="@color/blue_558CFF"
+                        android:textColorHint="@color/gray_AEAEAE"
+                        android:textSize="@dimen/text_14sp"
+                        app:layout_constraintBottom_toBottomOf="@+id/tv_quality"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toEndOf="@+id/tv_quality"
+                        app:layout_constraintTop_toTopOf="@+id/tv_quality"
+                        tools:ignore="Autofill"
+                        tools:text="2" />
+
+                    <androidx.constraintlayout.widget.Group
+                        android:id="@+id/group_codec"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        app:constraint_referenced_ids="tv_codec, sp_codec"/>
+
+                    <androidx.constraintlayout.widget.Group
+                        android:id="@+id/group_display_effect"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        app:constraint_referenced_ids="tv_display_effect, sp_display_effect"/>
+
+                    <androidx.constraintlayout.widget.Group
+                        android:id="@+id/group_yuv_format"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:visibility="gone"
+                        app:constraint_referenced_ids="tv_yuv_format, sp_yuv_format"/>
+
+                    <androidx.constraintlayout.widget.Group
+                        android:id="@+id/group_quality"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:visibility="visible"
+                        app:constraint_referenced_ids="tv_quality, et_quality"/>
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+            </androidx.core.widget.NestedScrollView>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btn_transfer"
+            style="@style/CommonButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="24dp"
+            android:layout_marginEnd="24dp"
+            android:layout_marginBottom="32dp"
+            android:text="@string/start_transmission"
+            android:textSize="@dimen/text_15sp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            tools:ignore="ContentDescription" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

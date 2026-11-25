@@ -1,0 +1,22 @@
+<network-security-config>
+    <!--
+      默认禁止明文流量。Android 17(API 37) 起 android:usesCleartextTraffic 已弃用，
+      统一由本文件管控(API 24+ 生效；API 21~23 仍回落到 manifest 的该属性)。
+    -->
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+
+    <!-- 以下域名确实依赖明文 HTTP，按域名精确放行 -->
+    <domain-config cleartextTrafficPermitted="true">
+        <!-- 高德天气接口，见 WeatherSyncTask -->
+        <domain includeSubdomains="true">restapi.amap.com</domain>
+        <!-- 测试服务器，见 HttpConstant 默认值 -->
+        <domain includeSubdomains="true">test03.jieliapp.com</domain>
+        <!-- 本机 Mock 服务器，见 MockClient -->
+        <domain includeSubdomains="false">127.0.0.1</domain>
+        <domain includeSubdomains="false">localhost</domain>
+    </domain-config>
+</network-security-config>

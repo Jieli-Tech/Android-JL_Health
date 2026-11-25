@@ -1,0 +1,35 @@
+plugins {
+    id 'com.android.library'
+}
+
+android {
+    namespace 'com.contrarywind.view'
+    compileSdk 37
+
+    defaultConfig {
+        minSdk 14
+
+        versionCode 40
+        versionName "4.2.0"
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            // AGP 9 起 proguard-android.txt 不再支持（含 -dontoptimize）
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    lintOptions {
+        abortOnError false
+    }
+}
+
+
+dependencies {
+
+}

@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    package="com.jieli.watchtesttool">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.BLUETOOTH" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <!-- 摄像头推流为可选功能，无摄像头的设备仍可安装 -->
+    <uses-feature android:name="android.hardware.camera.any" android:required="false" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+
+    <uses-permission android:name="android.permission.ACCESS_LOCATION_EXTRA_COMMANDS" />
+    <!--导航诱导（转弯提醒）会触发震动；缺该权限时百度 SDK 会抛 SecurityException 导致闪退-->
+    <uses-permission android:name="android.permission.VIBRATE" />
+
+    <!--允许操作蓝牙连接功能, 用于蓝牙连接-->
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT"/>
+    <!--允许操作蓝牙搜索功能, 用于蓝牙搜索-->
+    <uses-permission android:name="android.permission.BLUETOOTH_SCAN"/>
+
+    <application
+        android:name=".WatchApplication"
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_app_logo"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_app_logo"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.WatchTestTool"
+        tools:replace="android:icon"><!-- 完整版 BaiduLBS_Android.aar 自带 android:icon，用本工程的图标覆盖它 -->
+        <meta-data
+            android:name="com.amap.api.v2.apikey"
+            android:value="高德地图API KEY" />
+        <!--
+            TODO: 替换为在百度地图控制台为本工程申请的 AK。
+            百度 AK 绑定「应用包名 + 签名 SHA1」，demo 的 AK 绑定的是 demo 包名，直接使用必然鉴权失败。
+            本工程包名：com.jieli.watchtesttool；SHA1 可通过 ./gradlew :app:signingReport 获取。
+        -->
+        <meta-data
+            android:name="com.baidu.lbsapi.API_KEY"
+            android:value="百度地图API KEY" />
+
+        <!-- 地图 SDK 组件跟随编译开关：关闭对应 SDK 时置为 false，避免加载未打包的类 -->
+        <service
+            android:name="com.amap.api.location.APSService"
+            android:enabled="${mapAmapEnabled}"
+            tools:ignore="MissingClass" />
+        <service
+            android:name="com.baidu.location.f"
+            android:enabled="${mapBaiduEnabled}"
+            android:process=":remote"
+            tools:ignore="MissingClass" />
+        <activity
+            android:name="com.amap.api.navi.AmapRouteActivity"
+            android:configChanges="orientation|keyboardHidden|screenSize|navigation"
+            android:enabled="${mapAmapEnabled}"
+            android:launchMode="singleInstance"
+            tools:ignore="MissingClass" />
+        <activity android:name=".ui.home.MainActivity"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait"
+            android:exported="true"
+            android:enabled="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name=".ui.ContentActivity"
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|locale|layoutDirection|fontScale|screenLayout|density|touchscreen|navigation"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize"
+            android:exported="true"
+            android:enabled="true"/>
+
+        <activity
+            android:name=".ui.test.StressTestActivity"
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|locale|layoutDirection|fontScale|screenLayout|density|touchscreen|navigation"
+            android:screenOrientation="portrait"
+            android:exported="false"
+            android:enabled="true" />
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.provider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+    </application>
+
+</manifest>

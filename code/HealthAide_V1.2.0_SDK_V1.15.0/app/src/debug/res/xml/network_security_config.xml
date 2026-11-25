@@ -1,0 +1,19 @@
+<network-security-config>
+    <!--
+      debug 包覆盖版本：额外信任用户安装的证书，便于 Charles/Fiddler 抓包调试。
+      release 包只信任系统证书(见 src/main/res/xml/network_security_config.xml)。
+    -->
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+            <certificates src="user" />
+        </trust-anchors>
+    </base-config>
+
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="true">restapi.amap.com</domain>
+        <domain includeSubdomains="true">test03.jieliapp.com</domain>
+        <domain includeSubdomains="false">127.0.0.1</domain>
+        <domain includeSubdomains="false">localhost</domain>
+    </domain-config>
+</network-security-config>

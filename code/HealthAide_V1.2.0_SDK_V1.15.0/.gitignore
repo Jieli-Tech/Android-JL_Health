@@ -1,0 +1,11 @@
+# Android Studio 自动生成的 Gradle JDK 配置（含本机绝对路径，不入库）
+.gradle/
+/.idea/
+# 构建产物
+/app/build/
+/app/debug/
+/build/
+/*/build/
+/*/.cxx/
+# 本机 SDK/NDK 路径，含绝对路径，不入库
+local.properties

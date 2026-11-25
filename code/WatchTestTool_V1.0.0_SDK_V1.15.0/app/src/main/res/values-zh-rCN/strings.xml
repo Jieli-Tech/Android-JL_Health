@@ -1,0 +1,625 @@
+<resources>
+    <string name="app_name">手表测试工具</string>
+    <string name="tips">提示</string>
+    <string name="tips_press_again_to_exit">再按一次退出应用</string>
+    <string name="sure">确定</string>
+    <string name="cancel">取消</string>
+    <string name="close">关闭</string>
+    <string name="stop_test">停止测试</string>
+    <string name="to_setting">去设置</string>
+
+    <!--Permission-->
+    <string name="open_gpg_tip">应用需要GPS功能，请打开定位服务才可继续</string>
+    <string name="permissions_tips_01">为了能正常的使用软件，请</string>
+    <string name="permission_contacts">允许读写联系人</string>
+    <string name="permission_mic">允许使用麦克风</string>
+    <string name="permission_read_phone_state">允许读取手机信息</string>
+    <string name="permission_location">允许获取定位信息</string>
+    <string name="permission_storage">允许文件读写</string>
+    <string name="permission_bluetooth">允许使用蓝牙</string>
+    <string name="permission_phone_settings">允许使用修改手机设置</string>
+    <string name="permissions_tips_02">请到系统设置授予应用</string>
+    <string name="permission">权限</string>
+    <string name="user_denies_permissions">请在系统授予\"%1$s\"相关权限</string>
+    <string name="select_file_permission_desc">选择文件功能需要用户允许读取手机存储文件</string>
+
+    <!--Add Device-->
+    <string name="add_device">添加设备</string>
+
+    <!--device status-->
+    <string name="current_bt_status">当前状态: </string>
+    <string name="bt_status_disconnected">未连接</string>
+    <string name="bt_status_disconnected_nearby">未连接(在附近)</string>
+    <string name="bt_status_disconnected_not_nearby">未连接(不在附近)</string>
+    <string name="bt_status_connected">已连接</string>
+    <string name="bt_status_connecting">连接中</string>
+    <string name="device_is_disconnected">设备未连接</string>
+    <string name="open_bluetooth_settings_failed">无法打开蓝牙设置页面</string>
+
+    <!--Main Activity-->
+    <string name="test_function">测试功能项</string>
+    <string name="device_name">设备名称:</string>
+    <string name="device_addr">设备地址:</string>
+    <string name="device_status">设备状态:</string>
+    <string name="alarm_running">闹钟正在响</string>
+    <string name="restore_system_success">恢复系统成功</string>
+    <string name="restore_system_failure">恢复系统失败。原因：</string>
+
+    <!--Funcation list-->
+    <string name="func_file_transfer">文件传输(选择文件)</string>
+    <string name="func_file_browse">目录浏览</string>
+    <string name="func_watch_browse">表盘浏览</string>
+    <string name="func_music_transfer">音乐传输</string>
+    <string name="func_insert_watch">插入表盘</string>
+    <string name="func_insert_watch_bg">插入表盘背景</string>
+
+    <!--表盘浏览-->
+    <string name="watch_face">表盘</string>
+    <string name="watch_background">表盘背景</string>
+    <string name="current_watch_face">当前表盘</string>
+    <string name="current_watch_background">当前表盘背景</string>
+    <string name="already_current_watch_face">已是当前表盘</string>
+    <string name="already_current_watch_background">已是当前表盘背景</string>
+    <string name="add_watch_face">添加表盘</string>
+    <string name="add_watch_background">添加表盘背景</string>
+    <string name="insert_watch_success">插入成功</string>
+    <string name="insert_watch_failed">插入失败</string>
+    <string name="set_watch_face_success">设置成功</string>
+    <string name="set_watch_face_failed">设置失败</string>
+    <string name="set_watch_background_success">表盘背景设置成功</string>
+    <string name="set_watch_background_failed">表盘背景设置失败</string>
+    <string name="func_contacts">联系人同步</string>
+    <string name="func_formatting">格式化测试（sdk内置流程）</string>
+    <string name="func_fast_formatting">直接格式化测试</string>
+    <string name="func_random_test">随机测试</string>
+    <string name="func_cmd_test">命令测试</string>
+    <string name="func_sensor_data">传感器数据记录</string>
+    <string name="func_small_file_transfer">小文件传输</string>
+
+    <!--小文件-->
+    <string name="small_file_type_contacts">联系人</string>
+    <string name="small_file_type_sports_record">运动记录</string>
+    <string name="small_file_type_heart_rate">心率数据</string>
+    <string name="small_file_type_blood_oxygen">血氧数据</string>
+    <string name="small_file_type_sleep">睡眠数据</string>
+    <string name="small_file_type_step">步数数据</string>
+    <string name="add_small_file">添加小文件</string>
+    <string name="small_file_id_format">ID: %1$d</string>
+    <string name="small_file_size_format">大小: %1$s</string>
+    <string name="small_file_delete_confirm">是否删除小文件（ID: %1$d）？</string>
+    <string name="small_file_query_failed">查询小文件失败</string>
+    <string name="small_file_read_failed">读取小文件失败</string>
+    <string name="small_file_tap_retry">加载失败，点击重试</string>
+    <string name="small_file_add_success">新增小文件成功</string>
+    <string name="small_file_add_failed">新增小文件失败</string>
+    <string name="small_file_update_success">修改小文件成功</string>
+    <string name="small_file_update_failed">修改小文件失败</string>
+    <string name="small_file_invalid_value">存在无效数值，请检查输入</string>
+    <string name="small_file_download">下载</string>
+    <string name="small_file_view">查看</string>
+    <string name="small_file_downloaded">已下载</string>
+    <string name="small_file_not_downloaded">未下载</string>
+    <string name="small_file_need_download">文件未下载，是否下载？</string>
+    <string name="small_file_download_success">下载成功</string>
+    <string name="small_file_download_failed">下载失败</string>
+    <string name="small_file_downloading">正在下载…</string>
+    <string name="refresh">刷新</string>
+    <string name="small_file_field_type">类型</string>
+    <string name="small_file_field_date">日期</string>
+    <string name="small_file_field_crc">校验码</string>
+    <string name="small_file_field_version">版本</string>
+    <string name="small_file_field_interval_min">时间间隔(分钟)</string>
+    <string name="small_file_field_interval_sec">时间间隔(秒)</string>
+    <string name="small_file_field_reserved">保留位</string>
+    <string name="small_file_field_contact_name">姓名</string>
+    <string name="small_file_field_contact_phone">号码</string>
+    <string name="small_file_field_heart_rate">心率(bpm)</string>
+    <string name="small_file_field_blood_oxygen">血氧(%)</string>
+    <string name="small_file_field_sleep_type">睡眠类型</string>
+    <string name="small_file_field_duration">时长(分钟)</string>
+    <string name="small_file_field_sleep_score">睡眠得分</string>
+    <string name="small_file_field_deep_ratio">深睡比例</string>
+    <string name="small_file_field_light_ratio">浅睡比例</string>
+    <string name="small_file_field_rem_ratio">REM比例</string>
+    <string name="small_file_field_duration_appraisal">时长评价</string>
+    <string name="small_file_field_deep_continuous">深睡连续性</string>
+    <string name="small_file_field_awake_count">醒来次数</string>
+    <string name="small_file_field_step">步数</string>
+    <string name="small_file_field_distance">距离(10m)</string>
+    <string name="small_file_field_calorie">热量(kcal)</string>
+    <string name="small_file_field_sport_mode">运动模式</string>
+    <string name="small_file_field_start_time">开始时间</string>
+    <string name="small_file_field_pause_time">暂停时间</string>
+    <string name="small_file_field_end_time">结束时间</string>
+    <string name="small_file_field_packet_heart">数据包%1$d 心率</string>
+    <string name="small_file_field_packet_cadence">数据包%1$d 步频</string>
+    <string name="small_file_field_packet_speed">数据包%1$d 速度</string>
+    <string name="small_file_field_packet_pace">数据包%1$d 配速</string>
+    <string name="small_file_field_packet_km">数据包%1$d 公里数</string>
+    <string name="small_file_field_packet_data">数据包%1$d 数据</string>
+    <string name="small_file_field_recovery_hour">恢复时间(时)</string>
+    <string name="small_file_field_recovery_minute">恢复时间(分)</string>
+    <string name="small_file_field_heart_mode">心率模式</string>
+    <string name="small_file_field_intensity">运动强度</string>
+    <string name="small_file_field_data">数据</string>
+    <string name="func_upgrade">固件升级</string>
+    <string name="func_factory_reset">恢复出厂设置</string>
+    <string name="func_weather_sync">天气同步测试</string>
+    <string name="func_message_sync">信息同步测试</string>
+    <string name="func_record_test">录音测试</string>
+    <string name="func_network_update">网络模块升级测试</string>
+    <string name="unsupport_func_tips">暂不支持功能</string>
+
+    <!--Device Function Groups-->
+    <string name="group_big_file_transfer">大文件传输</string>
+    <string name="group_file_operation">文件操作</string>
+    <string name="group_watch_operation">表盘操作</string>
+    <string name="group_small_file_transfer">小文件传输</string>
+    <string name="group_upgrade">升级功能</string>
+    <string name="group_record">录音功能</string>
+    <string name="group_info_sync">信息同步</string>
+    <string name="group_streaming">流媒体功能</string>
+    <string name="group_other">其他功能</string>
+
+    <!--Device Info-->
+    <string name="device_info_title">设备信息</string>
+    <string name="device_info_type">设备类型：%1$s</string>
+    <string name="device_info_firmware">固件版本：%1$s</string>
+    <string name="device_info_sdk">SDK 标识：%1$s</string>
+    <string name="device_info_product">产品信息：%1$s</string>
+    <string name="device_info_ota_way">升级方式：%1$s</string>
+    <string name="device_info_ota_status">升级状态：%1$s</string>
+    <string name="device_product_project_code">项目码：%1$s</string>
+    <string name="device_product_custom_version">自定义版本：%1$s</string>
+    <string name="device_type_watch">手表</string>
+    <string name="device_type_tws">TWS耳机</string>
+    <string name="device_type_soundbox">音箱</string>
+    <string name="device_type_dongle">Dongle</string>
+    <string name="device_type_charging_bin">充电仓</string>
+    <string name="device_type_sound_card">声卡</string>
+    <string name="device_type_earphone">耳机</string>
+    <string name="device_type_color_screen_charging_case">彩屏充电仓</string>
+    <string name="device_type_power_bank">充电宝</string>
+    <string name="device_type_common">通用设备</string>
+    <string name="device_type_unknown">未知设备</string>
+    <string name="ota_mode_single">单备份升级</string>
+    <string name="ota_mode_double">双备份升级</string>
+    <string name="ota_status_normal">正常</string>
+    <string name="ota_status_mandatory">强制升级</string>
+
+    <!--Stress Test-->
+    <string name="stress_test">压测</string>
+    <string name="start_test">开始测试</string>
+    <string name="stress_test_interval">任务间隔</string>
+    <string name="stress_test_interval_value">%1$d 秒</string>
+    <string name="stress_test_interval_title">设置任务间隔</string>
+    <string name="stress_test_interval_range">范围：0~60 秒</string>
+    <string name="stress_test_rounds">测试轮次</string>
+    <string name="stress_test_rounds_value">%1$d 轮</string>
+    <string name="stress_test_rounds_title">设置测试轮次</string>
+    <string name="stress_test_rounds_range">范围：1~999 轮</string>
+    <string name="stress_test_count_title">设置测试次数</string>
+    <string name="stress_test_count_range">范围：1~999</string>
+    <string name="stress_test_count_value">%1$d 次</string>
+    <string name="stress_test_select_empty">请至少选择一个压测功能。</string>
+    <string name="stress_test_single">单功能压测</string>
+    <string name="stress_test_combined">多功能组合压测</string>
+    <string name="stress_test_content">测试内容</string>
+    <string name="stress_test_progress">测试进度</string>
+    <string name="stress_test_completed">已完成 %1$d / %2$d 次（%3$d%%）</string>
+    <string name="stress_test_current">当前：%1$s（第 %2$d/%3$d 次）</string>
+    <string name="stress_test_elapsed">已用时：%1$s</string>
+    <string name="stress_test_consumed">已消耗测试项：%1$d 次</string>
+    <string name="stress_test_current_log">当前进度信息</string>
+    <string name="stress_test_result">测试结果</string>
+    <string name="stress_test_result_pass">通过</string>
+    <string name="stress_test_result_fail">失败</string>
+    <string name="stress_test_result_canceled">已取消</string>
+    <string name="stress_test_result_summary">通过 %1$d 项，失败 %2$d 项，未执行 %3$d 项\n用时：%4$s</string>
+    <string name="stress_test_case_progress">%1$d / %2$d</string>
+    <string name="stress_test_export_report">导出测试报告</string>
+    <string name="stress_test_export_confirm">测试结束，是否导出测试报告？</string>
+    <string name="stress_test_exporting">正在导出测试报告...</string>
+    <string name="stress_test_export_success">测试报告已导出。</string>
+    <string name="stress_test_export_failed">导出测试报告失败：%1$s</string>
+    <string name="stress_test_report_file_name">WatchTestReport_%1$s_%2$s.zip</string>
+    <string name="stress_test_stop_confirm">测试进行中，是否停止并结束测试？</string>
+    <string name="stress_test_stopping">正在停止...</string>
+    <string name="stress_test_stopping_tip">正在停止，请等待当前测试完成。</string>
+    <string name="stress_test_no_plan">压测计划无效。</string>
+    <string name="stress_test_ota_select_title">选择 OTA 文件</string>
+    <string name="stress_test_ota_select_files">选择文件</string>
+    <string name="stress_test_ota_import">导入文件</string>
+    <string name="stress_test_ota_empty">未找到 OTA 文件，请先导入文件。</string>
+    <string name="stress_test_ota_min_tip">OTA 压测至少需要选择 %1$d 个升级文件。</string>
+    <string name="stress_test_ota_files">%1$d 个文件</string>
+    <string name="stress_test_ota_files_desc">已选 %1$d 个文件</string>
+    <string name="stress_test_selected_files_desc">已选文件: %1$s</string>
+    <string name="stress_test_no_file_selected">未选择文件</string>
+    <string name="stress_test_file_separator">、</string>
+    <string name="stress_test_more_files">等%1$d个</string>
+    <string name="stress_test_storage_desc">；存储器: %1$s</string>
+    <string name="stress_test_no_storage_selected">；未选择存储器</string>
+    <string name="stress_test_file_select_title">选择传输文件</string>
+    <string name="stress_test_select_storage">选择存储器</string>
+    <string name="stress_test_file_storage_tip">请选择文件传输的目标存储器。</string>
+    <string name="stress_test_file_import">导入文件</string>
+    <string name="stress_test_file_empty">未找到可传输的文件，请先导入文件。</string>
+    <string name="stress_test_file_min_tip">文件传输压测至少需要选择 %1$d 个文件。</string>
+    <string name="stress_test_file_importing">正在导入传输文件...</string>
+    <string name="stress_test_file_import_failed">导入传输文件失败。</string>
+    <string name="stress_test_importing">正在导入 OTA 文件...</string>
+    <string name="stress_test_import_failed">导入 OTA 文件失败。</string>
+    <string name="stress_test_case_status_pending">等待中</string>
+    <string name="stress_test_case_status_running">测试中</string>
+    <string name="stress_test_case_status_success">成功</string>
+    <string name="stress_test_case_status_failed">失败</string>
+    <string name="stress_test_case_status_canceled">已取消</string>
+    <string name="stress_test_case_status_skipped">未执行</string>
+
+    <!--Stress Test Plan-->
+    <string name="stress_test_plan">压测用例</string>
+    <string name="stress_test_plan_short">方案</string>
+    <string name="stress_test_plan_import">导入压测用例</string>
+    <string name="stress_test_plan_export">导出压测用例</string>
+    <string name="stress_test_plan_import_success">压测用例导入成功。</string>
+    <string name="stress_test_plan_import_failed">压测用例导入失败：%1$s</string>
+    <string name="stress_test_plan_export_success">压测用例导出成功。</string>
+    <string name="stress_test_plan_export_failed">压测用例导出失败：%1$s</string>
+    <string name="stress_test_plan_invalid">压测用例文件无效。</string>
+    <string name="stress_test_plan_file_name">StressTestPlan_%1$s_%2$s.json</string>
+    <string name="stress_test_plan_saved">压测用例已保存。</string>
+    <string name="stress_func_music_transfer">传输音乐文件</string>
+    <string name="stress_func_file_transfer">文件传输</string>
+    <string name="stress_func_contacts">联系人同步</string>
+    <string name="stress_func_insert_watch">传输表盘</string>
+    <string name="stress_func_insert_watch_bg">传输自定义表盘</string>
+    <string name="stress_func_ota">OTA升级</string>
+    <string name="stress_func_small_file_transfer">小文件传输</string>
+    <string name="stress_func_message_sync">消息同步</string>
+    <string name="stress_func_weather_sync">天气同步</string>
+
+    <string name="choose_device">选择存储设备</string>
+    <string name="choose_count">选择次数</string>
+    <string name="choose_file">选择文件</string>
+    <string name="create_test_task_failed">创建测试任务失败。</string>
+
+    <!-- file -->
+    <string name="msg_read_file_err_reading">设备忙,请稍后重试!</string>
+    <string name="msg_read_file_err_offline">设备不在线!</string>
+    <string name="msg_read_file_err_beyond_max_depth">超出可读层级！</string>
+    <string name="empty_folder">空文件夹</string>
+    <string name="get_music_info_failed">获取音乐信息失败</string>
+    <string name="delete_file_success">删除成功</string>
+    <string name="delete_file_failure">删除失败</string>
+
+    <!--ota-->
+    <string name="file_selector">文件选择</string>
+    <string name="ota_upgrade_not_started">升级未开始</string>
+    <string name="ota_complete">升级完成</string>
+    <string name="ota_upgrading">正在升级</string>
+    <string name="ota_upgrade_cancel">升级已取消</string>
+    <string name="ota_upgrade_failed">升级失败: %s</string>
+    <string name="ota_check_file">校验文件中</string>
+    <string name="ota_checking_upgrade_file">正在检验升级文件</string>
+    <string name="ota_upgrade">设备升级</string>
+    <string name="update_resource_tips">正在传输表盘资源（%1$d/%2$d）</string>
+    <string name="choose_ota_file">请选择有效的升级文件</string>
+    <string name="ota_upgrading_tips">正在升级, 请不要退出界面</string>
+    <string name="ota_test_file_tips">请把升级文件放到文件夹【%1$s】</string>
+
+    <string name="none_file_tips">暂无文件</string>
+    <string name="resource_unfinished_tips">资源升级未完成，将导致设备不可用，是否继续升级资源？</string>
+    <string name="firmware_mandatory_upgrade">设备升级未完成，需要继续升级，才能正常使用</string>
+    <string name="network_module_ota_upgrade_tips">4G模块升级未完成，是否继续升级？</string>
+    <string name="ota_prepare">升级准备</string>
+    <string name="delete_file">删除</string>
+    <string name="invalid_file">无效文件</string>
+
+    <!--Config-->
+    <string name="app_config">应用配置</string>
+    <string name="log_save_path">Log文件存储位置</string>
+    <string name="log_file_save_path">日志文件保存位置: %1$s</string>
+    <string name="adjust_ble_mtu">调整BLE的请求MTU</string>
+    <string name="whether_use_spp_way">是否使用SPP方式</string>
+    <string name="whether_filter_device">是否过滤设备</string>
+    <string name="whether_device_auth">是否启用设备认证</string>
+    <string name="whether_stress_test_mode">是否进入压测模式</string>
+    <string name="whether_test_file_transfer">是否测试大文件传输功能</string>
+    <string name="whether_test_file_browse">是否测试文件浏览功能</string>
+    <string name="whether_small_file_transfer">是否测试小文件传输功能</string>
+    <string name="whether_test_watch_op">是否测试表盘操作功能</string>
+    <string name="whether_test_ota">是否测试资源更新或OTA功能</string>
+    <string name="connect_way_tips">未选择,表示使用BLE;选择,则用SPP</string>
+    <string name="whether_test_message_sync">是否测试信息同步功能</string>
+    <string name="whether_use_other_encode">是否使用其他编码格式(unicode)？</string>
+    <string name="whether_set_out_file_path">是否设置输出文件路径？</string>
+    <string name="whether_test_record">是否测试录音功能</string>
+    <string name="whether_test_non_watch">是否测试非手表设备？</string>
+
+    <string name="change_configuration_success_tips">修改配置成功，重启应用生效</string>
+    <string name="configuration_saved">配置已保存</string>
+    <string name="connection_config_changed_tips">连接配置已修改，请重新连接设备</string>
+    <string name="configuration_not_change">应用配置没有修改</string>
+
+    <!--Weather-->
+    <string name="weather_sunny">晴朗</string>
+    <string name="weather_partly_cloudy">少云</string>
+    <string name="weather_clear_to_overcast">晴转多云</string>
+    <string name="weather_cloudy">多云</string>
+    <string name="weather_overcast">阴天</string>
+    <string name="weather_breeze">微风</string>
+    <string name="weather_calm">平静天气</string>
+    <string name="weather_high_wind">大风</string>
+    <string name="weather_hurricane">飓风</string>
+    <string name="weather_windstorm">风暴</string>
+    <string name="weather_haze">雾霾</string>
+    <string name="weather_shower">阵雨</string>
+    <string name="weather_thundershower">雷阵雨</string>
+    <string name="weather_thundershower_and_hail">雷阵雨并伴有冰雹</string>
+    <string name="weather_light_rain">小雨</string>
+    <string name="weather_moderate_rain">中雨</string>
+    <string name="weather_heavy_rain">大雨</string>
+    <string name="weather_intense_fall">暴雨</string>
+    <string name="weather_rainstorm">大暴雨</string>
+    <string name="weather_heavy_downpour">特大暴雨</string>
+    <string name="weather_heavy_rainfall">强降雨</string>
+    <string name="weather_strong_thundershower">强雷降雨</string>
+    <string name="weather_extreme_rainfall">极端阵雨</string>
+    <string name="weather_sleet">雪夹雨</string>
+    <string name="weather_snow">雪</string>
+    <string name="weather_snow_shower">阵雪</string>
+    <string name="weather_light_snow">小雪</string>
+    <string name="weather_moderate_snow">中雪</string>
+    <string name="weather_heavy_snow">大雪</string>
+    <string name="weather_snowstorm">暴雪</string>
+    <string name="weather_floating_dust">浮尘</string>
+    <string name="weather_raise_dust">扬尘</string>
+    <string name="weather_sandstorm">沙尘暴</string>
+    <string name="weather_strong_sandstorm">强沙尘暴</string>
+    <string name="weather_tornado">龙卷风</string>
+    <string name="weather_smog">浓雾</string>
+    <string name="weather_hot">酷热</string>
+    <string name="weather_cold">寒冷</string>
+
+    <string name="calm">无风</string>
+    <string name="east_wind">东风</string>
+    <string name="south_wind">南风</string>
+    <string name="west_wind">西风</string>
+    <string name="north_wind">北风</string>
+    <string name="southeast_wind">东南风</string>
+    <string name="northeast_wind">东北风</string>
+    <string name="northwest_wind">西北风</string>
+    <string name="southwest_wind">西南风</string>
+    <string name="baffling_wind">无定向风</string>
+
+    <string name="temperature">温度</string>
+    <string name="humidity">湿度</string>
+    <string name="wind_direction">风向</string>
+    <string name="wind_power">强度</string>
+    <string name="wind_power_level">级</string>
+    <string name="add_weather">添加天气信息</string>
+    <string name="weather_situation">天气情况</string>
+    <string name="province">省份</string>
+    <string name="city">城市</string>
+    <string name="update_time">更新时间</string>
+    <string name="hint_time_format">请输入格式</string>
+    <string name="test_count">测试次数</string>
+    <string name="auto_test">自动测试</string>
+    <string name="input_value_err">输入数值有误，数值范围:</string>
+    <string name="input_correct_format">请输入正确的时间格式</string>
+    <string name="input_data_err">请输入内容</string>
+    <string name="repeat_info">重复测试信息</string>
+
+
+    <!--Message-->
+    <string name="app_default">未知的应用</string>
+    <string name="app_sms">短信</string>
+    <string name="app_wx">微信</string>
+    <string name="app_qq">QQ</string>
+    <string name="app_ding_ding">钉钉</string>
+
+    <string name="app_package_name">应用包名</string>
+    <string name="message_title">通知标题</string>
+    <string name="message_content">通知内容</string>
+    <string name="application_name">应用名称</string>
+    <string name="add_test_message">添加通知信息</string>
+
+    <string name="test_way_only_push">仅推送</string>
+    <string name="test_way_push_and_remove">推送和移除</string>
+
+    <!--Record-->
+    <string name="start_record">开始录音</string>
+    <string name="stop_record">停止录音</string>
+    <string name="voice_type">音频类型</string>
+    <string name="sample_rate">采样率</string>
+    <string name="vad_way">VAD方式</string>
+    <string name="vad_sdk">SDK端判断</string>
+    <string name="vad_device">Device端判断</string>
+    <string name="record_start">录音开始</string>
+    <string name="record_data_callback">音频数据回调</string>
+    <string name="record_finish">录音结束</string>
+    <string name="record_success">录音完成</string>
+    <string name="record_cancel">录音取消</string>
+    <string name="finish_code">结束码</string>
+    <string name="finish_desc">描述</string>
+    <string name="decode_data_size">解码数据长度</string>
+    <string name="start_decode">开始编码</string>
+    <string name="stop_decode">编码完成</string>
+    <string name="decode_exception">编码异常</string>
+    <string name="save_audio_file_success">创建音频文件成功</string>
+    <string name="save_file_path">保存文件位置</string>
+
+    <!--File Browse-->
+    <string name="whether_delete_file">是否要删除</string>
+    <string name="whether_read_file">是否要读取该文件</string>
+    <string name="read_file_by_name">通过文件名方式</string>
+    <string name="read_file_by_cluster">通过簇号方式</string>
+    <string name="read_file_by_sport_file_id">通过文件编号(运动数据)</string>
+    <string name="folder_none_file">文件夹内没有可传输文件</string>
+
+    <!--Input-->
+    <string name="input_output_dir_path">输入指定输出目录路径</string>
+    <string name="hint_output_dir">输入格式:music\wav</string>
+    <string name="input_content">输入内容</string>
+    <string name="input_over_limit">已达到限制值</string>
+    <string name="left_input_count">剩余可输入长度</string>
+
+    <!--StreamingCtrlFragment-->
+    <string name="streaming_transmission">流媒体传输</string>
+    <string name="tips_unsupported_function">设备不支持该功能</string>
+    <string name="peripheral_mic">麦克风</string>
+    <string name="peripheral_camera">摄像头</string>
+    <string name="peripheral_unknown">未知外设</string>
+    <string name="audio_type">音频格式</string>
+    <string name="codec">编码格式</string>
+    <string name="fps">帧率</string>
+    <string name="op_streaming_ctrl">流媒体操作</string>
+    <string name="op_failed">%1$s失败</string>
+    <string name="error_code">错误码</string>
+    <string name="desc">描述</string>
+    <string name="tips_lost_frame">丢弃(%1$s)第【%2$d】帧数据</string>
+    <string name="reason">原因</string>
+    <string name="peripheral_list">外设列表</string>
+
+    <string name="record_successful">录像成功</string>
+    <string name="record_failed">录像失败</string>
+    <string name="record_file_path">录像文件路径</string>
+
+
+    <!--PushStreamingFragment-->
+    <string name="push_streaming">推送流媒体</string>
+
+    <string name="select_video">选择视频</string>
+    <string name="select_video_tips">请选择视频</string>
+    <string name="invalid_video">无效视频</string>
+    <string name="read_storage_permission_tips">添加视频需要用户允许读取手机存储信息</string>
+
+    <string name="transfer_param">传输参数</string>
+    <string name="display_effect">显示效果</string>
+    <string name="yuv_format">YUV格式</string>
+    <string name="image_quality">图像质量</string>
+    <string name="hint_input_quality">请输入1~31的数值</string>
+    <string name="video_quality">视频质量</string>
+    <string name="hint_input_video_quality">请输入18~35的数值</string>
+    
+    <string name="start_transmission">开始传输</string>
+    <string name="stop_transmission">停止传输</string>
+    <string name="transcoding">正在转码</string>
+
+    <string name="tips_add_video_failed">添加视频文件失败</string>
+    <string name="push_streaming_failed">推送流媒体失败</string>
+    <string name="tips_exit_push_streaming">正在推送中，请先停止</string>
+    <string name="tips_delete_video">确认删除文件(%1$s)吗？</string>
+
+    <string name="tips_unsupported_codec">不支持编码格式</string>
+    <string name="tips_display_effect_empty">显示效果不能为空</string>
+    <string name="tips_yuv_format_empty">YUV格式不能为空</string>
+
+    <!--PushStreaming camera-->
+    <string name="source_file">文件</string>
+    <string name="source_camera">摄像头</string>
+    <string name="camera_lens_back">后摄</string>
+    <string name="camera_lens_front">前摄</string>
+    <string name="camera_permission_tips">摄像头推流需要相机权限</string>
+    <string name="open_camera_failed">打开摄像头失败：%1$s</string>
+    <string name="tips_stop_before_switch_source">正在推送中，请先停止后再切换来源</string>
+    <string name="tips_camera_require_h264">设备不支持H264，无法使用摄像头推流</string>
+
+    <!--NavigationFragment-->
+    <string name="func_navigation_mirror">导航投屏（高德）</string>
+    <string name="func_navigation_mirror_baidu">导航投屏（百度）</string>
+    <string name="navigation_mirror">导航投屏（高德）</string>
+    <string name="navigation_mirror_baidu">导航投屏（百度）</string>
+    <string name="start_mirroring">投屏</string>
+    <string name="stop_mirroring">停止投屏</string>
+    <string name="start_point">起点</string>
+    <string name="end_point">终点</string>
+    <string name="hint_point">地名或纬度,经度</string>
+    <string name="locate">定位</string>
+    <string name="resolving_address">正在解析地址…</string>
+    <string name="tips_input_point">请输入正确的坐标(纬度,经度)</string>
+    <string name="tips_geocode_failed">地址解析失败</string>
+    <string name="tips_search_failed">搜索失败：%1$s(%2$d) %3$s</string>
+    <string name="tips_location_failed">获取当前位置失败</string>
+    <string name="tips_location_permission">请先授予定位权限</string>
+    <string name="tips_locate_success">已定位到当前位置</string>
+    <string name="point_current_location">当前位置</string>
+    <string name="default_start_name">百度大厦</string>
+    <string name="default_end_name">百度科技园</string>
+    <string name="navi_fps">帧率: %1$.1f</string>
+    <string name="navi_frame_lost">丢帧: %1$d</string>
+    <string name="navigation_mirror_failed">导航投屏失败</string>
+    <string name="tips_exit_navigation">正在导航投屏中，请先停止</string>
+    <string name="navigation_init_failed">导航初始化失败</string>
+    <string name="navigation_error_api_key_amap">高德地图API Key错误</string>
+    <string name="navigation_error_api_key_baidu">百度地图API Key错误</string>
+    <string name="navigation_error_license_auth_amap">高德地图鉴权失败</string>
+    <string name="navigation_error_license_auth_baidu">百度地图鉴权失败</string>
+    <string name="navigation_privacy_title">隐私政策</string>
+    <string name="navigation_privacy_content_amap">为提供导航投屏功能，需要收集并使用必要的位置信息。请阅读并同意高德地图隐私政策后继续。</string>
+    <string name="navigation_privacy_content_baidu">为提供导航投屏功能，需要收集并使用必要的位置信息。请阅读并同意百度地图隐私政策后继续。</string>
+    <string name="navigation_privacy_agree">同意</string>
+    <string name="navigation_privacy_refuse">不同意</string>
+    <string name="navigation_privacy_refused">您未同意隐私政策，无法使用导航功能</string>
+    <string name="screen_mirroring_param">投屏参数</string>
+    <string name="capture_mode">取帧方案</string>
+    <string name="capture_mode_screenshot">截屏</string>
+    <string name="capture_mode_vector">路网简图</string>
+    <string name="capture_mode_change_confirm">取帧方案已修改，需要退出页面重新进入才能生效，是否退出？</string>
+    <string name="quality">质量调节</string>
+    <string name="quality_hint">请输入%1$d~%2$d的数值</string>
+    <string name="quality_unit_percent" formatted="false">%</string>
+    <string name="quality_unit_kbps">kbps</string>
+    <string name="speed">速度</string>
+    <string name="speed_unit">KM/h</string>
+    <string name="remain_distance">距离下个路口</string>
+    <string name="distance_km">公里</string>
+    <string name="distance_m">米</string>
+    <string name="now">现在</string>
+    <string name="remain_time">剩余时间</string>
+
+    <!--主界面 Tab / 设备页 / 设置页-->
+    <string name="tab_device">设备</string>
+    <string name="tab_settings">设置</string>
+    <string name="my_devices">我的设备</string>
+    <string name="connectable_devices">可连接设备</string>
+    <string name="connecting_tips">正在连接，请稍候…</string>
+    <string name="remove_device">删除设备</string>
+    <string name="remove_device_confirm">确定要删除设备[%1$s]吗？</string>
+    <string name="device_removing">正在删除设备…</string>
+    <string name="remove_device_failed">删除设备失败</string>
+    <string name="remove_connected_device_tips">请先断开设备</string>
+    <string name="disconnect_device_tips">确定要断开设备[%1$s]吗？</string>
+    <string name="config_connection">连接配置</string>
+    <string name="config_test">全局配置</string>
+    <string name="version_info">版本信息</string>
+    <string name="app_version">应用版本</string>
+    <string name="lib_bt_version">蓝牙库版本</string>
+    <string name="lib_watch_version">杰理健康库版本</string>
+    <string name="log_info">日志信息</string>
+    <string name="log_file">日志文件</string>
+    <string name="remove_file">删除</string>
+    <string name="op_delete_file">删除文件</string>
+    <string name="op_delete_folder">清空日志文件</string>
+    <string name="err_code">错误码</string>
+    <string name="err_msg">错误信息</string>
+    <string name="file_not_found">文件不存在</string>
+    <string name="open_file_failed_by_other_app">没有可打开该文件的应用</string>
+    <string name="open_file_exception">打开文件失败</string>
+    <string name="download_file_permission_tips">保存日志文件需要存储权限</string>
+    <string name="download_file_exception">保存日志文件失败</string>
+    <string name="download_file_successful">日志文件已保存</string>
+    <string name="download_file_list">下载文件列表</string>
+    <string name="share_log_file">分享日志文件</string>
+    <string name="share_file_exception">分享文件失败</string>
+    <string name="missing_permission_desc">缺少权限</string>
+    <string name="clear_log_confirm">确定要删除全部日志文件吗？</string>
+    <string name="log_file_empty">暂无日志文件</string>
+    <string name="save_config">保存</string>
+    <string name="test_task_delay">任务间隔(默认3000ms):</string>
+    <string name="resource_sync_done">资源已同步</string>
+    <string name="syncing_resources">正在同步资源…</string>
+    <string name="open_settings">去设置</string>
+
+</resources>

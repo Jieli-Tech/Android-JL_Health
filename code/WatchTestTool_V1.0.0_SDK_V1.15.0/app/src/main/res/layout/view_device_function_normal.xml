@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/main_bg_color"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:id="@+id/ll_device_info"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="12dp"
+        android:background="@drawable/bg_c16_white_shape"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <LinearLayout
+            android:id="@+id/ll_device_info_header"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/device_info_title"
+                android:textColor="@color/text_important_color"
+                android:textSize="@dimen/text_15sp"
+                android:textStyle="bold" />
+
+            <ImageView
+                android:id="@+id/iv_device_info_arrow"
+                android:layout_width="16dp"
+                android:layout_height="16dp"
+                android:src="@drawable/ic_right_arrow"
+                tools:ignore="ContentDescription" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/ll_device_info_content"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tv_device_type_info"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:textColor="@color/text_secondary_color"
+                android:textSize="@dimen/text_13sp"
+                tools:text="设备类型：手表" />
+
+            <TextView
+                android:id="@+id/tv_device_firmware_info"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:textColor="@color/text_secondary_color"
+                android:textSize="@dimen/text_13sp"
+                tools:text="固件版本：V1.0.0(100)" />
+
+            <TextView
+                android:id="@+id/tv_device_sdk_info"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:textColor="@color/text_secondary_color"
+                android:textSize="@dimen/text_13sp"
+                tools:text="SDK 标识：JL701N_WATCH_SDK(9)" />
+
+            <TextView
+                android:id="@+id/tv_device_product_info"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:lineSpacingExtra="2dp"
+                android:textColor="@color/text_secondary_color"
+                android:textSize="@dimen/text_13sp"
+                tools:text="产品信息：项目码：xxx\nVID: 0x0000  PID: 0x0000  UID: 0x0000" />
+
+            <TextView
+                android:id="@+id/tv_device_ota_way_info"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:textColor="@color/text_secondary_color"
+                android:textSize="@dimen/text_13sp"
+                tools:text="升级方式：双备份升级" />
+
+            <TextView
+                android:id="@+id/tv_device_ota_status_info"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:textColor="@color/text_secondary_color"
+                android:textSize="@dimen/text_13sp"
+                tools:text="升级状态：正常" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rv_device_functions"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:overScrollMode="never"
+        android:layout_marginTop="12dp"
+        android:layout_marginBottom="0dp"
+        android:paddingBottom="12dp"
+        android:scrollbars="none"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+        tools:itemCount="8"
+        tools:listitem="@layout/item_device_function_group" />
+
+</LinearLayout>
