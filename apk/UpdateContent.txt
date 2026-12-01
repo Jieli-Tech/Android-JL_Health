@@ -10,6 +10,7 @@ JLHealthAide_V1.2.0_1116-debug
 5. 增加JL681N手表SDK的支持
 6. 增加Android 17的兼容处理
 
+蒲公英链接: https://www.pgyer.com/TxnfA4KW
 
 
 WatchTestTool_V1.0.0_1007_20261123-debug
@@ -24,3 +25,11 @@ WatchTestTool_V1.0.0_1007_20261123-debug
   - 增加高德地图导航投屏功能(默认)
   - 增加百度地图导航投屏功能
 5. 修复已知的问题
+
+
+蒲公英链接: https://www.pgyer.com/nAZC 
+
+
+PS: 
+1. 因为Github不允许单个文件大于100Mb，所以测试APK放在蒲公英。
+2. 蒲公英有多个测试版本，请按照版本号下载。
